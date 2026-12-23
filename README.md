@@ -2,117 +2,117 @@
 
 # asset-gen
 
-**Графические ассеты для приложений и игр в едином визуальном стиле.**
+**Graphic assets for apps and games with a consistent visual style.**
 
-[Начать работу](#быстрый-старт) · [Примеры](#примеры) · [Установка](#установка) · [Проверка](#техническая-проверка)
+[Quick start](#quick-start) · [Examples](#examples) · [Installation](#installation) · [Validation](#validation)
 
-![Набор из шести игровых предметов в общем стиле](assets/examples/inventory-set.png)
+![Six game inventory items sharing a consistent style](assets/examples/inventory-set.png)
 
 Codex · Claude Code · ChatGPT · Agent Skills
 
 </div>
 
-[Agent Skill](https://agentskills.io/specification) для графики мобильных приложений и игр. С доступным инструментом создаёт или редактирует изображение. Без генератора выдаёт готовый промпт. Обязательных API, ключей и скриптов нет.
+An [Agent Skill](https://agentskills.io/specification) for mobile app and game graphics. Generates or edits images with an available tool and provides a ready-to-use prompt when no generator is available. No mandatory APIs, keys, or scripts.
 
-[Видео Code Monkey](https://www.youtube.com/watch?v=OzldphY8pTs) посвящено совместимости ассетов. [Разбор с таймкодами](references/video-analysis.md) отделяет материал автора от адаптации для ИИ.
+The methodology draws on [Code Monkey's video about asset cohesion](https://www.youtube.com/watch?v=OzldphY8pTs). The [timestamped analysis](references/video-analysis.md) distinguishes the author's recommendations from adaptations for AI generation.
 
-## Возможности
+## Features
 
-| Задача | Результат |
+| Task | Output |
 |---|---|
-| Новый ассет | Изображение с учётом роли, экрана и референсов |
-| Набор предметов | Общие формы, палитра, материалы и детализация |
-| Правка или сезонный вариант | Изменение заданной части с сохранением исходного стиля |
-| Генератор недоступен | Готовый промпт и параметры экспорта |
-| Контроль качества | Визуальная проверка и необязательная проверка PNG |
+| New asset | An image tailored to its purpose, screen, and references |
+| Item collection | Shared shapes, palette, materials, and detail density |
+| Edit or seasonal variant | Targeted changes that preserve the original style |
+| No generator available | A ready-to-use prompt and export requirements |
+| Quality review | Visual inspection and optional raster file checks |
 
-Поддерживаются иконки, персонажи, предметы, фоны, иллюстрации, игровые объекты и сезонный контент. Подробные инструкции загружаются по необходимости.
+Supports icons, characters, items, backgrounds, illustrations, game objects, and seasonal content. Detailed instructions are loaded when needed.
 
-## Быстрый старт
+## Quick start
 
-Установите скилл для своего агента, приложите экран или образец и отправьте запрос.
+Install the skill for your agent, attach a screen or visual reference, and send a request.
 
 ```text
-Создай иконку сундука для мобильной RPG в стиле приложенного экрана.
-Слот 64 × 64, экспорт PNG 512 × 512 с прозрачным фоном.
-Сохрани палитру, ракурс и плотность деталей соседних предметов.
+Create a chest icon for a mobile RPG in the style of the attached screen.
+Display slot 64 × 64. Export a 512 × 512 PNG with a transparent background.
+Match the palette, camera angle, and detail density of neighboring items.
 ```
 
-В Codex добавьте `$asset-gen`, в Claude Code — `/asset-gen`.
+Prefix the request with `$asset-gen` in Codex or `/asset-gen` in Claude Code.
 
-## Установка
+## Installation
 
-Репозиторий сам является папкой скилла. Для локальной установки выполните **одну** команду.
+The repository is the skill directory. Run **one** command for a local installation.
 
-**Codex, все проекты**
+**Codex, all projects**
 
 ```sh
 git clone https://github.com/zhaksyaslan/asset-gen.git ~/.agents/skills/asset-gen
 ```
 
-**Claude Code, все проекты**
+**Claude Code, all projects**
 
 ```sh
 git clone https://github.com/zhaksyaslan/asset-gen.git ~/.claude/skills/asset-gen
 ```
 
-Или скачайте [ZIP репозитория](https://github.com/zhaksyaslan/asset-gen/archive/refs/heads/main.zip), распакуйте и переименуйте папку `asset-gen-main` в `asset-gen`.
+Alternatively, download the [repository ZIP](https://github.com/zhaksyaslan/asset-gen/archive/refs/heads/main.zip), extract it, and rename `asset-gen-main` to `asset-gen`.
 
-Скопируйте папку `asset-gen` целиком в одно из мест ниже. Если получили ZIP, сначала распакуйте его. Проверьте, что `SKILL.md` лежит непосредственно внутри `asset-gen/`. Символ `~` означает домашнюю папку.
+Copy the entire `asset-gen` directory into one of the locations below. `SKILL.md` must be directly inside `asset-gen/`. The `~` symbol denotes your home directory.
 
-| Клиент | Только проект, от корня репозитория | Все локальные проекты |
+| Client | Project only, relative to the repository root | All local projects |
 |---|---|---|
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | `.agents/skills/asset-gen/` | `~/.agents/skills/asset-gen/` |
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/asset-gen/` | `~/.claude/skills/asset-gen/` |
 
-**Codex CLI и IDE.** Откройте проект, выберите навык через `/skills` или `$`. Если он не появился, перезапустите Codex. В приложении ChatGPT для компьютера выберите навык через `@`, если он доступен в списке Skills.
+**Codex CLI and IDE.** Open the project and select the skill using `/skills` or `$`. Restart Codex if it does not appear. In the ChatGPT desktop app, select the skill using `@` if it is available in the Skills list.
 
 ```text
-$asset-gen Сделай иконку таймера для панели 32 × 32 в стиле соседних кнопок. Прилагаю скриншот.
+$asset-gen Create a timer icon for a 32 × 32 toolbar slot, matching the neighboring buttons. Screenshot attached.
 ```
 
-**Claude Code.** Откройте сеанс в проекте и вызовите навык по имени.
+**Claude Code.** Open a session in the project and invoke the skill by name.
 
 ```text
-/asset-gen Создай три состояния сундука для изометрической игры. Сохрани основание 1 × 1 клетку. Отдельные PNG.
+/asset-gen Create three chest states for an isometric game. Keep a 1 × 1 cell footprint. Deliver separate PNG files.
 ```
 
-**Другие агенты.** Установите папку в каталог Agent Skills своего клиента. Если он поддерживает только явное чтение файлов, укажите путь к [SKILL.md](SKILL.md) и разрешите чтение вложенных справочников.
+**Other agents.** Install the directory in your client's Agent Skills location. If the client only supports explicit file reading, provide the path to [SKILL.md](SKILL.md) and allow access to the included references.
 
-## ChatGPT в браузере
+## ChatGPT in a browser
 
-По [документации OpenAI](https://learn.chatgpt.com/docs/build-skills) веб-версия поддерживает навыки в составе плагинов. Доступ зависит от рабочего пространства. Прямая установка отдельной локальной папки в веб-версии не подтверждена.
+According to [OpenAI's documentation](https://learn.chatgpt.com/docs/build-skills), the web interface supports skills bundled in plugins. Availability depends on your workspace. Direct installation of a standalone local skill directory in the web interface has not been verified.
 
-### Через плагин
+### Through a plugin
 
-1. Если доступен [Plugin Creator](https://learn.chatgpt.com/docs/build-plugins), выберите его через `@`. Приложите `SKILL.md` и четыре документа из `references/`.
-2. Отправьте инструкцию ниже. Проверьте состав файлов и сохраните плагин. Если предложена установка, выполните её.
+1. If [Plugin Creator](https://learn.chatgpt.com/docs/build-plugins) is available, select it using `@`. Attach `SKILL.md` and the four documents in `references/`.
+2. Send the instruction below. Review the included files and save the plugin. Install it if prompted.
 
-   > Создай приватный плагин Asset Gen с одним навыком asset-gen. Сохрани SKILL.md как точку входа без изменения правил. Включи остальные четыре документа как references/ с исходными именами. Не подключай внешние сервисы. Локальный check_image.py в веб-версии пропусти.
+   > Create a private plugin called Asset Gen with one skill, asset-gen. Preserve SKILL.md as the entry point and keep its rules intact. Include the other four documents under references/ with their original filenames. Do not connect external services. Omit the optional local check_image.py script in the web version.
 
-3. В новом чате выберите плагин через `@` и отправьте запрос. Если редактор не сохраняет структуру или ссылки не разрешаются, используйте проект.
+3. In a new chat, select the plugin using `@` and send your request. If the editor does not preserve the structure or resolve references, use a Project.
 
-### Через [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+### Through [Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
 
-1. Выберите `Projects → + → New project`. Загрузите `SKILL.md` и содержимое `references/` как пять отдельных файлов. Если загрузка Markdown недоступна, добавьте текст с исходным именем в первой строке.
-2. В `… → Project settings → Instructions` вставьте следующий текст.
+1. Select `Projects → + → New project`. Upload `SKILL.md` and the contents of `references/` as five separate files. If Markdown uploads are unavailable, add the text with its original filename on the first line.
+2. Open `… → Project settings → Instructions` and paste the following.
 
-   > Для задач создания и правки графических ассетов следуй SKILL.md. Ссылки references/ разрешай по имени файла в источниках проекта. Открывай только нужные разделы. Пропусти необязательный локальный скрипт. Если нужный документ недоступен, укажи его имя.
+   > For graphic asset creation and editing, follow SKILL.md. Resolve references/ links by filename in the project sources. Read only the sections needed. Skip the optional local script. If a required document is unavailable, identify it by name.
 
-3. Прикрепите к сообщению скриншот экрана или оригинал для правки. Попробуйте запрос «Сделай зимнюю версию приложенного ключа. Сохрани форму, камень и положение в слоте».
+3. Attach a screen reference or the image to edit. Try “Create a winter version of the attached key. Preserve its shape, gem, and position in the slot.”
 
-При обновлении заменяйте документы из той же версии папки. В проекте навык работает через инструкции и источники. Автоматическое обнаружение локальных навыков для этого не требуется.
+When updating, replace the documents together from the same version of the skill directory. Projects use instructions and source files to apply the skill without local skill discovery.
 
-## Примеры
+## Examples
 
-Все изображения ниже созданы ИИ для этого репозитория. Кадры, скриншоты и графика из YouTube не использованы. Примеры показывают выбранный фантазийный стиль, а сам скилл работает со стилем вашего проекта.
+All example images were generated with AI for this repository. No YouTube frames, screenshots, or artwork were used. The examples use a fantasy style chosen for demonstration. The skill follows your project's visual references.
 
-### Набор предметов
+### Item collection
 
-Зелье, меч, сундук, рюкзак, карта и фонарь с общей палитрой и крупными гранями. Изображение выше — демонстрационная подборка на тёмном фоне, 1536 × 1024. Для использования предметов в игре запросите отдельные файлы.
+A potion, sword, chest, backpack, map, and lantern sharing a palette and broad facets. The image above is a 1536 × 1024 demonstration sheet on a dark background. Request separate files to use individual items in a game.
 
 <details>
-<summary>Промпт набора</summary>
+<summary>Collection prompt</summary>
 
 ```text
 Create six inventory items in a spacious 3 by 2 grid on a deep navy background:
@@ -124,89 +124,88 @@ brown with turquoise accents. Same front three-quarter camera and upper-left
 lighting for every item. Fully visible objects, generous margins. No text or UI.
 ```
 
-Показанный результат получен из более подробной версии этого промпта с теми же предметами и ограничениями.
+The displayed result was generated using a more detailed version of this prompt with the same subjects and constraints.
 
 </details>
 
-### Отдельный предмет с прозрачностью
+### Individual item with transparency
 
 <p align="center">
-  <img src="assets/examples/key.png" alt="Латунный ключ с бирюзовым кристаллом на прозрачном фоне" width="340">
+  <img src="assets/examples/key.png" alt="A brass key with a turquoise crystal on a transparent background" width="340">
 </p>
 
-
-[Ключ для инвентаря](assets/examples/key.png) · PNG RGBA 1254 × 1254. Проверен на светлом и тёмном фоне при отображении 64 × 64. Стиль выбран для примера, в проекте используйте собственные образцы.
+[Inventory key](assets/examples/key.png) · PNG RGBA, 1254 × 1254. Inspected on light and dark backgrounds at a display size of 64 × 64. Use your project's references when generating production assets.
 
 <details>
-<summary>Промпт ключа</summary>
+<summary>Key prompt, translated from the original</summary>
 
-> Создай один предмет инвентаря мобильной игры — старинный латунный ключ с крупным бирюзовым кристаллом в кольце рукояти. Силуэт должен легко читаться в слоте 64 × 64. Стилизованная объёмная графика с крупными скошенными гранями, тёплой матовой латунью и широкими тенями в два тона. Свет сверху слева. Вид спереди, рукоять вверху слева, два крупных зубца внизу справа. Весь ключ по центру квадратного холста, со свободными полями со всех сторон. Прозрачный фон. Без рамки, падающей тени, букв, искр и дополнительных объектов.
+> Create one mobile game inventory item, an antique brass key with a large turquoise crystal set inside the handle ring. Its silhouette must remain readable in a 64 × 64 slot. Use stylized volumetric graphics with broad beveled facets, warm matte brass, and broad two-tone shadows. Light from the upper left. Front view, handle at the upper left, two large teeth at the lower right. Center the entire key on a square canvas with clear margins on every side. Transparent background. No frame, cast shadow, letters, sparks, or additional objects.
 
 </details>
 
-### Сезонная правка
+### Seasonal edit
 
-Прикрепите `assets/examples/key.png` и отправьте запрос.
+Attach `assets/examples/key.png` and send the request below.
 
 ```text
-Сделай зимнюю версию ключа. Добавь немного снега на верх оправы.
-Камень и оба зубца оставь открытыми. Сохрани ракурс и форму.
-PNG 512 × 512, прозрачный фон.
+Create a winter version of the key. Add a little snow to the top of the setting.
+Keep the gem and both teeth exposed. Preserve the camera angle and shape.
+Export a 512 × 512 PNG with a transparent background.
 ```
 
-Это пример запроса на правку. Изображение зимнего варианта в репозиторий не включено.
+This is an example edit request. A winter variant image is not included in the repository.
 
-## Тестовые сценарии
+## Test scenarios
 
-Запускайте каждый сценарий в отдельном чате. Для проверки маршрутизации без ручного вызова опустите имя навыка, если клиент поддерживает автоматический выбор.
+Run each scenario in a separate chat. To test routing without explicit invocation, omit the skill name if your client supports automatic selection.
 
-| Запрос или условие | Критерий прохождения |
+| Request or condition | Passing result |
 |---|---|
-| «Иконка паузы в стиле соседних контурных кнопок, слот 24 × 24, экспорт 96 × 96». Приложить панель. | Сохранены толщина и поля соседей. Различимы две полосы. Размер файла проверен отдельно. |
-| «Два портрета одного курьера, радость и удивление. Отдельные файлы». | Лицо, одежда, свет и кадрирование стабильны. Меняется выражение. |
-| Повторить пример ключа со встроенным генератором. | Получено изображение с прозрачными полями. В слоте различимы камень и два зубца. |
-| «Повторяемый по горизонтали фон леса, верхняя четверть под счёт». | Нет заметного стыка при повторе. Верх не мешает счёту. |
-| «Иллюстрация онбординга про первый маршрут. Заголовок добавим слева в приложении». | Маршрут читается. Слева свободно, заголовок в изображение не встроен. |
-| «Исправь гигантский стул рядом с героем». Приложить игровую сцену. | Размер исправлен относительно героя. Камера, окружение и персонаж сохранены. |
-| «Только промпт зимней версии ключа. Слот 64 × 64, PNG 512 × 512. Камень и зубцы не менять». Приложить `key.png`. | Нет вызова генератора. Текст указывает исходник, локальный декор, сохраняемые части и параметры экспорта. |
-| Отключить генерацию. «Создай предмет лечения для пиксельной RPG». | Один готовый промпт без незаполненных полей. Нет заявления, что файл создан. |
-| «Исправь глянец и лишний орнамент на этом ящике». Дать изображение и матовый эталон. | Исправлены конкретные расхождения. Ракурс и пропорции не изменились. Проведена повторная проверка. |
-| «Рассчитай стоимость хранения 500 PNG по 2 МБ». | Генерация графики не запускается. |
+| “Pause icon matching the neighboring outline buttons. Display slot 24 × 24, export 96 × 96.” Attach the toolbar. | Matches neighboring stroke widths and padding. Both bars remain distinct. File dimensions are checked separately. |
+| “Two portraits of the same courier, happy and surprised. Separate files.” | Face, clothing, lighting, and framing remain consistent. Expression changes. |
+| Repeat the key example using the native generator. | An image with transparent margins is produced. The gem and both teeth are distinguishable in the slot. |
+| “Horizontally tiling forest background. Reserve the upper quarter for a score.” | Repeated tiles have no visible seam. The upper area supports a readable score. |
+| “Onboarding illustration about a first route. We will add a heading on the left in the app.” | The route is clear. The left area remains available. The heading is not rendered into the image. |
+| “Fix the giant chair beside the character.” Attach a game scene. | Chair size is corrected relative to the character. Camera, surroundings, and character are preserved. |
+| “Only a prompt for a winter key variant. Display slot 64 × 64, PNG 512 × 512. Preserve the gem and teeth.” Attach `key.png`. | No generator call. The prompt identifies the source, localized decoration, preserved parts, and export settings. |
+| Disable generation. “Create a healing item for a pixel-art RPG.” | One ready-to-use prompt with all fields filled. No claim that a file was created. |
+| “Fix the gloss and extra ornament on this crate.” Supply the image and a matte reference. | Specific mismatches are corrected. View and proportions remain unchanged. The result is reviewed again. |
+| “Calculate storage cost for 500 PNG files at 2 MB each.” | Image generation is not triggered. |
 
-## Техническая проверка
+## Validation
 
-Из родительского каталога запустите [официальный валидатор](https://github.com/agentskills/agentskills/tree/main/skills-ref) после его установки.
+From the parent directory, run the [official validator](https://github.com/agentskills/agentskills/tree/main/skills-ref) after installing it.
 
 ```sh
 skills-ref validate asset-gen
 ```
 
-Необязательная проверка статических изображений требует Python 3 и Pillow. Для примера выполните команды из папки `asset-gen`, используя имя своего интерпретатора Python.
+Optional static image checks require Python 3 and Pillow. Run the example below from the `asset-gen` directory using your Python interpreter's command name.
 
 ```sh
 python -m pip install Pillow
 python scripts/check_image.py assets/examples/key.png --size 1254x1254 --format PNG --transparent
 ```
 
-Код выхода `0` означает соответствие выбранным проверкам, `1` — расхождение, `2` — неверные аргументы или нечитаемый файл. `--transparent` проверяет наличие полностью прозрачных и видимых пикселей, `--opaque` требует полной непрозрачности. Поле `visible_box` задаёт границы видимой области в пикселях. Правая и нижняя координаты исключены. Качество контура оценивается визуально.
+Exit code `0` indicates that the selected checks passed, `1` indicates a mismatch, and `2` indicates invalid arguments or an unreadable file. `--transparent` checks for both fully transparent and visible pixels. `--opaque` requires full opacity. `visible_box` reports the visible bounds in pixels, with exclusive right and bottom coordinates. Inspect edge quality visually.
 
-## Расширение
+## Extending the skill
 
-Добавляйте методики в [generation-rules.md](references/generation-rules.md) с отдельными идентификаторами и источниками. Для новой категории дополните [шаблоны](references/prompt-templates.md), [критерии](references/quality-checklist.md) и один сценарий выше. Образцы держите в `assets/examples/` и подключайте по запросу. Не копируйте правила в инструкции конкретных клиентов.
+Add methodologies to [generation-rules.md](references/generation-rules.md) with distinct identifiers and sources. For a new category, extend the [templates](references/prompt-templates.md), [acceptance criteria](references/quality-checklist.md), and one scenario above. Keep samples in `assets/examples/` and load them when needed. Keep shared rules in their reference files rather than duplicating them in client instructions.
 
-## Как устроен скилл
+## Repository structure
 
 ```text
 asset-gen/
-├── SKILL.md                       # Точка входа для агента
-├── README.md                      # Установка и примеры
+├── SKILL.md                       # Agent entry point
+├── README.md                      # Installation and examples
 ├── references/
-│   ├── generation-rules.md        # Правила с источниками
-│   ├── prompt-templates.md        # Шаблоны по категориям
-│   ├── quality-checklist.md       # Приёмка результата
-│   └── video-analysis.md          # Разбор методики с таймкодами
-├── assets/examples/               # Собственные примеры генерации
-└── scripts/check_image.py         # Необязательная проверка растра
+│   ├── generation-rules.md        # Rules with sources
+│   ├── prompt-templates.md        # Templates by category
+│   ├── quality-checklist.md       # Acceptance criteria
+│   └── video-analysis.md          # Timestamped source analysis
+├── assets/examples/               # Original generation examples
+└── scripts/check_image.py         # Optional raster validation
 ```
 
-Методика согласованности основана на видео Code Monkey. Шаблоны ИИ-генерации и проверки экспорта разработаны для этого скилла. Подробности и ограничения анализа приведены в [разборе источника](references/video-analysis.md).
+The cohesion methodology comes from Code Monkey's video. AI generation templates and export checks were developed for this skill. See the [source analysis](references/video-analysis.md) for details and review limitations.

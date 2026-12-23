@@ -1,29 +1,29 @@
-# Разбор источника
+# Source analysis
 
-[Code Monkey — I have no art skills, here's how I make AWESOME games!](https://www.youtube.com/watch?v=OzldphY8pTs) · 06:14. Метка 04:58 в исходной ссылке указывает на совет об удалении лишнего.
+[Code Monkey — I have no art skills, here's how I make AWESOME games!](https://www.youtube.com/watch?v=OzldphY8pTs) · 06:14. The original link's 04:58 timestamp points to advice about removing an incompatible element.
 
-Проверены полная английская автотранскрипция YouTube с первой до последней реплики (00:00–06:03) и раскадровка YouTube с шагом 5 секунд до финальной заставки. Кадры между выборками и аудиодорожка отдельно не проверялись. Названия Synty и Dinky Guardians уточнены по экрану из-за ошибок распознавания речи.
+The review covered the complete English YouTube auto-transcript from the first to the last spoken line (00:00–06:03), plus YouTube storyboard frames at five-second intervals through the closing card. Frames between samples and the audio track were not inspected separately. Synty and Dinky Guardians were identified from the screen to resolve speech-recognition errors.
 
-## Наблюдения и привязка к правилам
+## Observations and rule mapping
 
-| Время | Что показано или сказано | Связь |
+| Time | Shown or stated | Rules |
 |---|---|---|
-| [00:00](https://www.youtube.com/watch?v=OzldphY8pTs&t=0s)–00:21 | Автор объясняет подход для разработчиков без художественной подготовки. | Цель |
-| [00:21](https://www.youtube.com/watch?v=OzldphY8pTs&t=21s)–00:57 | Бронетранспортёр, демон, городские и военные персонажи, окружение. После монтажа отдельных примеров — разнородная сцена с машиной, пальмой и персонажами. | V1 |
-| [00:57](https://www.youtube.com/watch?v=OzldphY8pTs&t=57s)–01:52 | Слайд о cohesion. Камера приближается к разным объектам. На рисунке детализированная скамейка выделяется среди простых домов. | V1 |
-| [01:52](https://www.youtube.com/watch?v=OzldphY8pTs&t=112s)–02:21 | Дом, камень и человек с простыми гранями. Здание, реквизит и персонаж из трёх наборов образуют одну сцену. | V2 |
-| [02:21](https://www.youtube.com/watch?v=OzldphY8pTs&t=141s)–03:11 | Спонсорский блок Synty Pass. Примеры окружения, модульных персонажей, интерфейсов и анимации. В 02:54–02:59 звучит совет о ранней работе над графикой. | V1, V2 |
-| [03:11](https://www.youtube.com/watch?v=OzldphY8pTs&t=191s)–03:49 | Возврат к схеме наборов. В Dinky Guardians показаны разные локации с общей стилизацией, преимущественно low poly. | V2 |
-| [03:49](https://www.youtube.com/watch?v=OzldphY8pTs&t=229s)–04:10 | Один дом рядом с двумя версиями дерева. Подробно прорисованные ветви контрастируют с домом, упрощённая крона сочетается с ним. | V3 |
-| [04:10](https://www.youtube.com/watch?v=OzldphY8pTs&t=250s)–04:35 | Общая палитра, матовая и глянцевая поверхности, бочка и ящик. В речи — общий шейдер в игре автора. | V4 |
-| [04:35](https://www.youtube.com/watch?v=OzldphY8pTs&t=275s)–04:43 | Человек рядом с гигантским стулом и миниатюрной дверью, затем правдоподобная группа. | V5 |
-| [04:43](https://www.youtube.com/watch?v=OzldphY8pTs&t=283s)–04:54 | На схеме заменяют фонарь, уменьшают скамейку и меняют отделку дерева. | V3–V6 |
-| [04:54](https://www.youtube.com/watch?v=OzldphY8pTs&t=294s)–05:09 | Две версии улицы с детализированной статуей и без неё. | V6 |
-| [05:09](https://www.youtube.com/watch?v=OzldphY8pTs&t=309s)–05:36 | Улица из нескольких наборов. Автор допускает любой последовательно выдержанный стиль. | V1, V2 |
-| [05:36](https://www.youtube.com/watch?v=OzldphY8pTs&t=336s)–06:14 | Повтор рекомендации спонсора, прощание и заставка Synty Pass. | Реклама |
+| [00:00](https://www.youtube.com/watch?v=OzldphY8pTs&t=0s)–00:21 | The author introduces an approach for developers without an art background. | Purpose |
+| [00:21](https://www.youtube.com/watch?v=OzldphY8pTs&t=21s)–00:57 | An APC, a demon, city and military characters, and environments. Individual examples are followed by a mixed scene with a car, a palm tree, and characters. | V1 |
+| [00:57](https://www.youtube.com/watch?v=OzldphY8pTs&t=57s)–01:52 | A slide about cohesion and close-ups of different objects. A detailed bench stands out among simple houses in a drawing. | V1 |
+| [01:52](https://www.youtube.com/watch?v=OzldphY8pTs&t=112s)–02:21 | A house, rock, and person with simple facets. A building, prop, and character from three packs form one scene. | V2 |
+| [02:21](https://www.youtube.com/watch?v=OzldphY8pTs&t=141s)–03:11 | Synty Pass sponsorship. Examples of environments, modular characters, UI, and animation. At 02:54–02:59, the author recommends starting visual work early. | V1, V2 |
+| [03:11](https://www.youtube.com/watch?v=OzldphY8pTs&t=191s)–03:49 | Return to the pack diagram. Dinky Guardians shows different locations sharing a mostly low-poly style. | V2 |
+| [03:49](https://www.youtube.com/watch?v=OzldphY8pTs&t=229s)–04:10 | One house beside two tree versions. Detailed branches clash with the house, while a simpler canopy fits. | V3 |
+| [04:10](https://www.youtube.com/watch?v=OzldphY8pTs&t=250s)–04:35 | A shared palette, matte and glossy surfaces, a barrel, and a crate. The author describes the shared shader in his game. | V4 |
+| [04:35](https://www.youtube.com/watch?v=OzldphY8pTs&t=275s)–04:43 | A person beside a giant chair and tiny door, followed by a plausibly scaled group. | V5 |
+| [04:43](https://www.youtube.com/watch?v=OzldphY8pTs&t=283s)–04:54 | A diagram replaces a lamp, reduces a bench's size, and changes a tree's surface treatment. | V3–V6 |
+| [04:54](https://www.youtube.com/watch?v=OzldphY8pTs&t=294s)–05:09 | Two street versions, with and without a detailed statue. | V6 |
+| [05:09](https://www.youtube.com/watch?v=OzldphY8pTs&t=309s)–05:36 | A street assembled from multiple packs. The author allows any consistently maintained style. | V1, V2 |
+| [05:36](https://www.youtube.com/watch?v=OzldphY8pTs&t=336s)–06:14 | Repeated sponsor recommendation, farewell, and Synty Pass closing card. | Advertising |
 
-## Граница переноса
+## Scope of adaptation
 
-В транскрипции и просмотренных кадрах нет ИИ-промптов, настроек генератора или демонстрации нейросетевой генерации. Автор показывает подбор и исправление ассетов. Оценка улучшения «в десять раз» риторическая. Подписка и конкретный шейдер не обязательны.
+The transcript and inspected frames contain no AI prompts, generator settings, or neural image-generation demonstration. The author demonstrates asset selection and correction. The claim of a tenfold improvement is rhetorical. A subscription and a particular shader are optional.
 
-V1–V6 в `generation-rules.md` передают методику автора. Рабочий процесс, шаблоны, мобильные и сезонные сценарии, критерии экспорта, пример ключа и скрипт проверки разработаны для этого скилла.
+V1–V6 in `generation-rules.md` convey the author's methodology. The workflow, templates, mobile and seasonal scenarios, export criteria, key example, and validation script were developed for this skill.

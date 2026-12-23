@@ -1,20 +1,20 @@
-# Приёмка результата
+# Review the result
 
-Дополнение к видео. Применяй только относящиеся к задаче проверки.
+This checklist supplements the video. Apply checks relevant to the task.
 
-1. **В контексте.** Сравни результат с эталоном и соседями по V1–V5 на целевом экране либо в сцене. Для серии сравни варианты рядом. Без макета укажи, с чем сравнивал, и не утверждай, что проверил интеграцию.
-2. **Назначение.** Проверь количество, сюжет, кадрирование, заданный текст посимвольно, неизменные части оригинала и отсутствие случайных элементов. Посмотри в размере использования, если это доступно.
-3. **Категория.** Выбери проверку из таблицы.
-4. **Файл.** Сверь фактические размеры, формат и фон с запросом. Для вырезанного объекта проверь, что за пределами силуэта есть прозрачные пиксели, а на светлой и тёмной подложках нет ореола или нарисованной шахматки. При наличии только превью оставь свойства файла непроверенными.
+1. **Context.** Compare the result with the reference and neighboring assets using V1–V5 in the target screen or scene. Compare series variants side by side. Without a layout, identify what you compared and leave integration unverified.
+2. **Purpose.** Check quantity, subject, framing, requested text character by character, preserved source features, and unintended elements. Inspect at display size when possible.
+3. **Category.** Select the appropriate check below.
+4. **File.** Verify actual dimensions, format, and background against the request. For a cutout, check for transparent pixels outside the silhouette and inspect light and dark backdrops for halos or a painted checkerboard. With only a preview, leave file properties unverified.
 
-| Тип | Критерий |
+| Type | Acceptance criterion |
 |---|---|
-| Иконка | Узнаётся в слоте, линии не сливаются, маска не отсекает смысловую часть. |
-| Персонаж | Сохраняет идентичность и нужную позу, нет случайных деформаций и лишних частей. |
-| Предмет | Функция и вариант различимы среди остальных предметов инвентаря. |
-| Фон | Интерфейс читаем на всех заданных кадрированиях. Для тайла проверь стык повторением по нужной оси. |
-| Иллюстрация | Главное действие понятно, текст и обрезка не перекрывают фокус. |
-| Игровой объект | Совпадают точка опоры, сетка и проекция. Состояния различимы. |
-| Сезонный вариант | Базовый объект узнаваем, декор не меняет функцию и не закрывает важные детали. |
+| Icon | Recognizable in its slot, strokes remain distinct, and masking preserves meaningful content. |
+| Character | Identity and requested pose are preserved, without unintended deformations or extra parts. |
+| Item | Its function and variant are distinguishable among other inventory items. |
+| Background | UI remains readable at all requested crops. Check tile seams by repeating along the relevant axis. |
+| Illustration | The main action is clear. Text and cropping preserve the focal point. |
+| Game object | Anchor point, grid, and projection match. States remain distinguishable. |
+| Seasonal variant | The base object remains recognizable. Decoration preserves function and important details. |
 
-При дефекте назови наблюдаемое расхождение и выбери правку по V6 или по условиям экспорта. Пример — «Убери белую кайму за контуром. Сохрани форму ключа, цвет и положение». После правки повтори проверку дефекта и неизменных свойств. Если результат невозможно осмотреть, сообщи об этом без оценки качества.
+For a defect, name the observable mismatch and choose a correction using V6 or the export requirements. For example, “Remove the white fringe outside the outline. Preserve the key's shape, color, and position.” After editing, recheck the defect and preserved properties. If inspection is impossible, disclose that limitation without assigning a quality assessment.

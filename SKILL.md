@@ -1,16 +1,16 @@
 ---
 name: asset-gen
-description: Создаёт, адаптирует и проверяет графические ассеты для мобильных приложений и игр в стиле проекта. Используй для генерации и правки иконок, персонажей, предметов, фонов, иллюстраций, игровых объектов, сезонных вариантов и промптов к ним.
+description: Create, adapt, and review graphic assets for mobile apps and games in the project's visual style. Use for generating or editing icons, characters, items, backgrounds, illustrations, game objects, seasonal variants, and their prompts.
 ---
 
-# Генерация ассетов
+# Generate assets
 
-Процесс ниже — адаптация для ИИ. Правила автора отмечены V в [generation-rules.md](references/generation-rules.md). Открой их при первом запросе на проект. [Разбор видео](references/video-analysis.md) нужен только для проверки источника.
+This workflow adapts the source methodology for AI generation. The author's rules are labeled V in [generation-rules.md](references/generation-rules.md). Read them for the first asset request in a project. Consult [video-analysis.md](references/video-analysis.md) only to verify the source.
 
-1. Определи роль, экран или сцену, категорию, число результатов и условия показа. Отдели размер на экране от размера файла. Учитывай заданные формат, фон, текст и область под интерфейс.
-2. Осмотри доступные макеты, соседние ассеты и приложенные изображения. Раздели роли образцов (стиль, содержание, композиция, оригинал для правки). Новое явное требование пользователя имеет приоритет. Уточняй только конфликт, который существенно меняет результат. Если образцов нет, выбери и обозначь допущение. Не выдавай его за стиль проекта.
-3. По V1–V5 зафиксируй краткое описание стиля с конкретными наблюдениями. Для серии используй общий эталон и перечисли допустимые различия. Для правки зафиксируй, что сохранить. Применяй V6 при несовпадении.
-4. Собери промпт по нужному разделу [prompt-templates.md](references/prompt-templates.md). Если запрошен только промпт или нет генератора, отдай готовый текст, роли необходимых вложений и параметры экспорта. Заверши без оценки несуществующего изображения.
-5. Для создания или правки используй в первую очередь встроенный инструмент. При его отсутствии используй доступный разрешённый аналог. Передай референсы с указанием ролей. Если вложения не поддерживаются, опиши видимые признаки словами. Не требуй платный API. При сбое верни готовый промпт и причину.
-6. Осмотри каждый результат по [quality-checklist.md](references/quality-checklist.md). Для локальной проверки растра доступен необязательный [check_image.py](scripts/check_image.py) (Python и Pillow, параметры через `--help`). Исправляй конкретный дефект, сохраняя удачные свойства. Проверь заново. Остановись при выполнении требований, отсутствии прогресса или исчерпании заданного лимита.
-7. Отдай изображение или ссылку на файл. Кратко отметь существенные допущения, отклонения и непроверенные требования. Если остался дефект, приложи точный промпт для следующей правки. Сохрани оригинал, если замена не запрошена.
+1. Identify the purpose, screen or scene, category, number of outputs, and viewing conditions. Distinguish display size from file dimensions. Account for the requested format, background, text, and space reserved for UI.
+2. Inspect available layouts, neighboring assets, and attached images. Identify each reference's role (style, content, composition, or edit source). Explicit new user requirements take precedence. Ask only about conflicts that materially change the result. Without references, choose and disclose an assumption. Do not present it as the project's established style.
+3. Use V1–V5 to record a brief style description grounded in visible features. For a series, use a shared reference and identify allowed variations. For an edit, identify what must remain unchanged. Apply V6 to mismatches.
+4. Build the prompt using the relevant section of [prompt-templates.md](references/prompt-templates.md). If the user requests only a prompt or no generator is available, return ready-to-use text, required attachment roles, and export settings. Finish without assessing an image that has not been generated.
+5. Prefer the native image generation or editing tool. Otherwise use an available, authorized equivalent. Supply references with their roles. If attachments are unsupported, describe their visible features. Do not require a paid API. On failure, return the prepared prompt and the reason.
+6. Inspect each result using [quality-checklist.md](references/quality-checklist.md). Optional local raster checks are available through [check_image.py](scripts/check_image.py) (Python and Pillow, options via `--help`). Correct a specific defect while preserving successful properties, then review again. Stop when requirements are met, progress stalls, or the specified limit is reached.
+7. Return the image or a file link. Briefly disclose material assumptions, deviations, and unverified requirements. If a defect remains, include a precise prompt for the next edit. Preserve the original unless replacement was requested.

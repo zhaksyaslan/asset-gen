@@ -1,16 +1,16 @@
-# Согласованность ассетов
+# Asset cohesion
 
-## Рекомендации Code Monkey
+## Code Monkey's recommendations
 
-- **V1. Контекст** (00:21–01:52, 02:54–02:59, 05:09–05:36). Начинай работу над визуальной частью рано. Выбери стиль и выдерживай его во всём мире. Оценивай качество вместе с окружением. Отдельно удачные реалистичные и стилизованные элементы могут конфликтовать в одной сцене.
-- **V2. Совместимость наборов** (01:52–02:21, 03:11–03:48). Комбинируй наборы с общим стилем. У одного издателя с узнаваемой стилистикой проще найти совместимые элементы. Автор предпочитает low poly за простые формы, сдержанную детализацию и удобство изменения цвета. Выбор стиля свободный.
-- **V3. Геометрия** (03:49–04:10). Согласуй формы, пропорции и плотность деталей. Даже внутри low poly различаются округлые условные и более реалистичные формы, простые и сложные модели.
-- **V4. Поверхности** (04:10–04:35). Согласуй палитру и материалы. Проверь, не выбивается ли сильный глянец среди матовых поверхностей. Для моделей автор рекомендует общий шейдер. В своей игре он использовал cel shading.
-- **V5. Масштаб** (04:35–04:43). Сопоставь размеры объектов мира между собой. Стул, дверь и персонаж должны подходить друг другу.
-- **V6. Исправление** (04:43–05:09). Замени конфликтующий предмет, поправь размер, согласуй цвета и материалы. Если элемент всё ещё портит сцену, лучше оставить место пустым.
+- **V1. Context** (00:21–01:52, 02:54–02:59, 05:09–05:36). Start visual work early. Choose a style and maintain it throughout the world. Judge quality in its surroundings. Individually appealing realistic and stylized assets can clash in one scene.
+- **V2. Compatible packs** (01:52–02:21, 03:11–03:48). Combine packs with a shared style. A publisher with a recognizable visual language can make compatible assets easier to find. The author prefers low poly for its simple shapes, restrained detail, and easily adjusted colors. The choice of style remains open.
+- **V3. Geometry** (03:49–04:10). Match shapes, proportions, and detail density. Even low-poly assets vary between rounded stylization and more realistic forms, and between simple and detailed models.
+- **V4. Surfaces** (04:10–04:35). Match palettes and materials. Check whether strong gloss stands out among matte surfaces. The author recommends a shared shader for models and used cel shading in his own game.
+- **V5. Scale** (04:35–04:43). Match world objects to one another. Chairs, doors, and characters should have compatible sizes.
+- **V6. Correction** (04:43–05:09). Replace a conflicting prop, correct its size, or align colors and materials. If it still weakens the scene, leaving the space empty can work better.
 
-## Адаптация для ИИ
+## Adaptation for AI
 
-Переведи наблюдения в видимые признаки. Например, «как соседний дом» раскрой через угловатую крону, две крупные плоскости тени и матовую поверхность. Упоминание шейдера в промпте описывает вид изображения. Файл модели или шейдер потребует отдельной реализации.
+Translate observations into visible features. For example, expand “match the neighboring house” into an angular tree canopy, two broad shadow planes, and a matte surface. Mentioning a shader in a prompt describes an image's appearance. A model file or functioning shader requires separate implementation.
 
-Масштаб выводи из окружения или сетки. В интерфейсе сравнивай занимаемую площадь и визуальный вес в одинаковых слотах. Удалять из композиции по V6 можно только необязательные детали. Требуемый объект переработай. Не удаляй файлы проекта.
+Derive scale from the surroundings or grid. In UI, compare occupied area and visual weight in equivalent slots. Under V6, remove only optional details from the composition. Rework a required object. Do not delete project files.

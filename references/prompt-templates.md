@@ -1,31 +1,31 @@
-# Шаблоны для ИИ
+# AI prompt templates
 
-Дополнение к видео. Выбери один режим и подходящую строку таблицы. Замени поля в фигурных скобках, опусти лишнее. Формулируй признаки прямо, без ссылок на номера правил или недоступные пути.
+These templates supplement the video. Choose one mode and the relevant category below. Replace fields in braces and omit irrelevant details. Describe visible features directly, without rule identifiers or inaccessible paths.
 
-## Новый ассет
+## New asset
 
-> Создай {что и сколько} для {где и в каком размере видно}. {Действие или узнаваемый признак}. {Наблюдаемые признаки стиля}. {Ракурс, размер относительно ориентира, размещение}. {Фон и свободные области}. {Точный текст и место, если нужен}. {Ограничения результата}.
+> Create {subject and quantity} for {placement and display size}. {Action or identifying feature}. {Observable style features}. {View, scale relative to a reference, and placement}. {Background and clear areas}. {Exact text and placement, if needed}. {Output constraints}.
 
-## Серия
+## Series
 
-> Единый образец для всех изображений — {роль референса и признаки}. Сохраняй {постоянные свойства и положение в кадре}. Для каждого варианта меняй только {переменные}. Варианты — {перечень}. Вывод — {отдельные файлы или заданная сетка}.
+> Use {reference role and features} as the shared reference for all images. Preserve {constant properties and framing}. For each variant, change only {variables}. Variants are {list}. Deliver {separate files or a specified grid}.
 
-Если инструмент возвращает одно изображение за вызов, повторяй общий блок с одним вариантом. Используй проверенный первый результат как дополнительный образец, если это поддерживается.
+If the tool returns one image per call, repeat the shared block with one variant. Use the approved first result as an additional reference when supported.
 
-## Правка
+## Edit
 
-> Исходник — {изображение}. Измени только {область и конкретное действие}. Целевой вид — {проверяемое отличие}. Сохрани {неизменные свойства, фон, границы}. {Эталон и его роль}.
+> Source image is {image}. Change only {region and specific action}. Target appearance is {verifiable difference}. Preserve {unchanged properties, background, and boundaries}. {Reference and its role}.
 
-## Уточнения по категории
+## Category details
 
-| Категория | Что добавить при необходимости |
+| Category | Include when relevant |
 |---|---|
-| Иконка | Назначение, соседние значки, форма силуэта, поля и толщина линий в целевом размере. Различай кнопку и значок приложения. |
-| Персонаж | Пропорции, отличительные черты, одежда, поза, направление взгляда, границы кадра. |
-| Предмет | Функция, материал, признак отличия от соседних предметов, ориентация в слоте. |
-| Фон | Пропорции экрана, планы, расположение горизонта, зоны для интерфейса. Для повтора укажи ось стыковки. |
-| Иллюстрация | Сюжет, главный акцент, направление внимания, зона заголовка и допустимая обрезка. |
-| Игровой объект | Проекция, размер в клетках или относительно героя, точка опоры, состояние, направление света. |
-| Сезонная версия | Применяй вместе с базовой категорией. Назови заменяемый декор, сезонный акцент и сохраняемые признаки оригинала. |
+| Icon | Purpose, neighboring icons, silhouette, padding, and stroke width at display size. Distinguish a UI button from an app icon. |
+| Character | Proportions, identifying features, clothing, pose, gaze, and framing. |
+| Item | Function, material, distinction from neighboring inventory items, and orientation in its slot. |
+| Background | Screen aspect ratio, depth layers, horizon, and UI areas. Specify the repeat axis for tiling. |
+| Illustration | Story, focal point, attention flow, heading area, and allowed cropping. |
+| Game object | Projection, size in grid cells or relative to the character, anchor point, state, and light direction. |
+| Seasonal variant | Combine with the base category. Identify replaceable decoration, seasonal accents, and original features to preserve. |
 
-Точные размеры, прозрачность и формат передавай настройками, если они доступны. Оставшиеся требования обозначь как условия экспорта. Не обещай их выполнение до проверки файла.
+Pass exact dimensions, transparency, and format through tool settings when available. Describe remaining requirements as export conditions. Verify the file before claiming they are satisfied.
